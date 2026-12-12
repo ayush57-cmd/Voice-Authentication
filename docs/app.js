@@ -868,3 +868,29 @@ document.addEventListener("DOMContentLoaded", () => {
   fetchGitHubRepoStats();
   fetchGitHubReleaseAndIssues();
 });
+function initShaCopyButton() {
+  const copyBtn = document.getElementById("copy-sha-btn");
+  if (!copyBtn) return;
+
+  const command = "Get-FileHash VoiceAuth-Setup.exe -Algorithm SHA256";
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = "Copied!";
+      if (typeof showToast === "function") {
+        showToast("Copied PowerShell SHA-256 command to clipboard.");
+      }
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2000);
+    } catch (err) {
+      if (typeof showToast === "function") {
+        showToast("Copy failed. Command: " + command);
+      }
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initShaCopyButton);
